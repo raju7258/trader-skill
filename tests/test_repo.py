@@ -31,18 +31,18 @@ def every_text_file():
 
 
 class Repo(unittest.TestCase):
-    def test_eleven_skill_folders_at_the_root(self):
-        found = sorted(d for d in os.listdir(ROOT)
-                       if os.path.isfile(os.path.join(ROOT, d, "SKILL.md")))
+    def test_eleven_skill_folders_under_skills(self):
+        found = sorted(d for d in os.listdir(os.path.join(ROOT, "skills"))
+                       if os.path.isfile(os.path.join(ROOT, "skills", d, "SKILL.md")))
         self.assertEqual(found, sorted(SKILLS))
 
     def test_root_matches_the_reel(self):
         root = sorted(d for d in os.listdir(ROOT) if not d.startswith(".git"))
-        self.assertEqual(root, sorted([".claude-plugin", "LICENSE", "README.md", "tests"] + SKILLS))
+        self.assertEqual(root, sorted([".claude-plugin", "LICENSE", "README.md", "skills", "tests"]))
 
     def test_frontmatter_name_and_description(self):
         for s in SKILLS:
-            fm, text = frontmatter(os.path.join(ROOT, s, "SKILL.md"))
+            fm, text = frontmatter(os.path.join(ROOT, "skills", s, "SKILL.md"))
             self.assertIn("name: %s\n" % s, fm + "\n", s)
             self.assertRegex(fm, r"description: ", s)
             self.assertGreater(len(fm), 200, "%s description is too thin" % s)
@@ -50,16 +50,18 @@ class Repo(unittest.TestCase):
 
     def test_order_path_skills_carry_the_safety_rule(self):
         for s in ORDER_PATH:
-            _, text = frontmatter(os.path.join(ROOT, s, "SKILL.md"))
+            _, text = frontmatter(os.path.join(ROOT, "skills", s, "SKILL.md"))
             low = " ".join(text.lower().split())
             self.assertIn("not financial advice", low, s)
             self.assertIn("yes", low, s)
 
-    def test_plugin_manifest_points_at_the_root_skills(self):
+    def test_plugin_manifest_uses_the_default_skills_folder(self):
         with open(os.path.join(ROOT, ".claude-plugin", "plugin.json")) as fh:
             plugin = json.load(fh)
         self.assertEqual(plugin["name"], "trader-skill")
-        self.assertEqual(plugin["skills"], "./")
+        # Claude Code scans skills/ by default; a "skills": "./" path is rejected
+        # by some versions as escaping the plugin directory
+        self.assertNotIn("skills", plugin)
         self.assertEqual(plugin["description"], ABOUT)
         with open(os.path.join(ROOT, ".claude-plugin", "marketplace.json")) as fh:
             market = json.load(fh)
@@ -88,7 +90,7 @@ class Repo(unittest.TestCase):
             self.assertNotIn("jakeschincariol" + "@" + "gmail.com", text, rel)  # built, so this file passes too
 
     def test_paper_trading_is_the_default(self):
-        with open(os.path.join(ROOT, "trader-budget", "config.example.json")) as fh:
+        with open(os.path.join(ROOT, "skills", "trader-budget", "config.example.json")) as fh:
             cfg = json.load(fh)
         self.assertIs(cfg["paper"], True)
         self.assertIs(cfg.get("allow_options", False), False)

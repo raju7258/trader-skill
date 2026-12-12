@@ -77,7 +77,7 @@ class Lots(unittest.TestCase):
 
     def test_example_portfolio_is_the_reel_buy(self):
         from _load import ROOT
-        with open(os.path.join(ROOT, "trader-tax", "portfolio.example.json")) as fh:
+        with open(os.path.join(ROOT, "skills", "trader-tax", "portfolio.example.json")) as fh:
             ex = json.load(fh)
         by = lots.lots_of(ex)
         self.assertEqual({t: round(l[0]["cost"]) for t, l in by.items()},

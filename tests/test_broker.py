@@ -11,7 +11,7 @@ from _load import load, ROOT, FIX
 ticket = load("trader-broker", "ticket")
 check = load("trader-risk", "check")
 
-CFG_PATH = os.path.join(ROOT, "trader-budget", "config.example.json")
+CFG_PATH = os.path.join(ROOT, "skills", "trader-budget", "config.example.json")
 ORDERS_PATH = os.path.join(FIX, "trader-risk", "orders-reel.json")
 TODAY = "2026-10-13"
 AAPL = {"symbol": "AAPL", "side": "buy", "notional": "1250", "type": "market", "time_in_force": "day"}
@@ -65,7 +65,7 @@ class TicketShape(unittest.TestCase):
 
 class DesktopConfig(unittest.TestCase):
     def test_example_is_paper_with_placeholder_keys(self):
-        with open(os.path.join(ROOT, "trader-broker", "claude_desktop_config.example.json")) as fh:
+        with open(os.path.join(ROOT, "skills", "trader-broker", "claude_desktop_config.example.json")) as fh:
             server = json.load(fh)["mcpServers"]["alpaca"]
         self.assertEqual((server["command"], server["args"]), ("uvx", ["alpaca-mcp-server"]))
         self.assertEqual(server["env"]["ALPACA_PAPER_TRADE"], "true")

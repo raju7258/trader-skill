@@ -11,7 +11,7 @@ scr = load("trader-screener", "screen")
 DIR = os.path.join(FIX, "trader-screener")
 METRICS = os.path.join(DIR, "metrics.json")
 PRICES = os.path.join(DIR, "prices.json")
-RULES = os.path.join(ROOT, "trader-screener", "rules.example.json")
+RULES = os.path.join(ROOT, "skills", "trader-screener", "rules.example.json")
 
 
 def run(args):

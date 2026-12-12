@@ -37,7 +37,7 @@ plain `/trader-copycat`:
 
 ```bash
 git clone https://github.com/Jakeschincariol/trader-skill.git
-cp -r trader-skill/trader-* ~/.claude/skills/
+cp -r trader-skill/skills/trader-* ~/.claude/skills/
 ```
 
 Project-local instead of global: copy the same folders into your repo's
@@ -110,20 +110,20 @@ All standard-library Python. The data tools read public endpoints and are
 polite about it (SEC's rule: identify yourself, at most 10 requests a second).
 
 ```bash
-python3 trader-copycat/edgar13f.py find buffett                        # a filer's CIK
-python3 trader-copycat/edgar13f.py filings 1067983                     # its 13F-HR filings
-python3 trader-copycat/edgar13f.py --help                              # holdings, diff, copy
-python3 trader-news/news.py --tickers AAPL AXP GOOGL KO BAC --hours 24 # headlines + 8-Ks
-python3 trader-pelosi/ptr.py index --member pelosi                     # her PTRs this year
-python3 trader-pelosi/ptr.py --help                                    # new, fetch, parse
-python3 trader-analyst/facts.py AAPL                                   # quarters, growth, EPS
-python3 trader-screener/screen.py trader/metrics.json --rules trader/rules.json
-python3 trader-budget/size.py --budget 5000 --write                    # -> trader/orders.json
-python3 trader-risk/check.py                                           # PASS / BLOCK per order
-python3 trader-broker/ticket.py show                                   # the tickets, READY or not
-python3 trader-tax/lots.py harvest --min-loss 100                      # with wash-sale checks
-python3 trader-alerts/alerts.py clock                                  # NYSE open or closed
-python3 trader-rebalance/rebalance.py --band 5                         # the drift table
+python3 skills/trader-copycat/edgar13f.py find buffett                         # a filer's CIK
+python3 skills/trader-copycat/edgar13f.py filings 1067983                      # its 13F-HR filings
+python3 skills/trader-copycat/edgar13f.py --help                               # holdings, diff, copy
+python3 skills/trader-news/news.py --tickers AAPL AXP GOOGL KO BAC --hours 24  # headlines + 8-Ks
+python3 skills/trader-pelosi/ptr.py index --member pelosi                      # her PTRs this year
+python3 skills/trader-pelosi/ptr.py --help                                     # new, fetch, parse
+python3 skills/trader-analyst/facts.py AAPL                                    # quarters, growth, EPS
+python3 skills/trader-screener/screen.py trader/metrics.json --rules trader/rules.json
+python3 skills/trader-budget/size.py --budget 5000 --write                     # -> trader/orders.json
+python3 skills/trader-risk/check.py                                            # PASS / BLOCK per order
+python3 skills/trader-broker/ticket.py show                                    # the tickets, READY or not
+python3 skills/trader-tax/lots.py harvest --min-loss 100                       # with wash-sale checks
+python3 skills/trader-alerts/alerts.py clock                                   # NYSE open or closed
+python3 skills/trader-rebalance/rebalance.py --band 5                          # the drift table
 ```
 
 ```bash
@@ -171,18 +171,18 @@ is not tax advice.
 ## Files
 
 ```
-trader-copycat/    SKILL.md, edgar13f.py, filers.json, share_classes.json, targets.example.json
-trader-news/       SKILL.md, news.py
-trader-budget/     SKILL.md, size.py, config.example.json, targets.example.json
-trader-pelosi/     SKILL.md, ptr.py
-trader-analyst/    SKILL.md, facts.py, metrics.example.json
-trader-screener/   SKILL.md, screen.py, rules.example.json
-trader-risk/       SKILL.md, check.py
-trader-broker/     SKILL.md, ticket.py, claude_desktop_config.example.json
-trader-tax/        SKILL.md, lots.py, portfolio.example.json
-trader-alerts/     SKILL.md, alerts.py, alerts.example.json
-trader-rebalance/  SKILL.md, rebalance.py
-tests/             unittest suite + offline fixtures
+skills/trader-copycat/    SKILL.md, edgar13f.py, filers.json, share_classes.json, targets.example.json
+skills/trader-news/       SKILL.md, news.py
+skills/trader-budget/     SKILL.md, size.py, config.example.json, targets.example.json
+skills/trader-pelosi/     SKILL.md, ptr.py
+skills/trader-analyst/    SKILL.md, facts.py, metrics.example.json
+skills/trader-screener/   SKILL.md, screen.py, rules.example.json
+skills/trader-risk/       SKILL.md, check.py
+skills/trader-broker/     SKILL.md, ticket.py, claude_desktop_config.example.json
+skills/trader-tax/        SKILL.md, lots.py, portfolio.example.json
+skills/trader-alerts/     SKILL.md, alerts.py, alerts.example.json
+skills/trader-rebalance/  SKILL.md, rebalance.py
+tests/                    unittest suite + offline fixtures
 ```
 
 MIT. Made by [Jake Schincariol](https://opusjake.ai).

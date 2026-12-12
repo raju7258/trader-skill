@@ -9,8 +9,8 @@ from _load import load, ROOT, FIX
 
 size = load("trader-budget", "size")
 
-CFG = os.path.join(ROOT, "trader-budget", "config.example.json")
-TARGETS = os.path.join(ROOT, "trader-budget", "targets.example.json")
+CFG = os.path.join(ROOT, "skills", "trader-budget", "config.example.json")
+TARGETS = os.path.join(ROOT, "skills", "trader-budget", "targets.example.json")
 TOP5 = os.path.join(FIX, "trader-budget", "berkshire-q2-2026-top5.json")
 REEL = {"AAPL": 1250, "AXP": 1119, "GOOGL": 823, "KO": 708, "BAC": 600}
 PRICES = {"AAPL": 341.27, "AXP": 309.84, "GOOGL": 353.78, "KO": 90.11, "BAC": 53.96}
